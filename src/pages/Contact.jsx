@@ -11,12 +11,12 @@ const Contact = () => {
 
       {/* PROFILE IMAGE */}
       <motion.img
-        src="https://i.pinimg.com/736x/95/f0/de/95f0de29e435ee78b91a326237e333e6.jpg"
+        src="profile.png"
         alt="Profile"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="w-32 h-32 sm:w-40 sm:h-40 mx-auto object-cover mb-8 
+        className="w-35 h-35 sm:w-48 sm:h-53 mx-auto object-cover mb-8 
         border-4 border-purple-500 rounded-tl-[40px] rounded-br-[40px]
         shadow-[0_0_30px_#a855f7]"/>
 
@@ -24,8 +24,7 @@ const Contact = () => {
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-2xl sm:text-4xl font-bold text-purple-400 mb-3"
-      >
+        className="text-2xl sm:text-4xl font-bold text-purple-400 mb-3">
         {t.contactPage.name}
       </motion.h1>
 
@@ -34,8 +33,7 @@ const Contact = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="text-gray-300 mb-8 sm:text-lg"
-      >
+        className="text-gray-300 mb-8 sm:text-lg">
         {t.contactPage.role}
       </motion.p>
 
