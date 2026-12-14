@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
+    "firebase": "^13.5.0",
     "framer-motion": "^12.38.0",
     "i18next": "^25.10.10",
     "lucide-react": "^1.7.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-i18next": "^16.6.6",
+    "react-icons": "^5.7.0",
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
