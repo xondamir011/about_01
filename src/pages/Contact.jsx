@@ -9,22 +9,23 @@ const Contact = () => {
   return (
     <div className="p-6 text-center text-white max-w-xl mx-auto pb-24">
 
-      {/* PROFILE IMAGE */}
       <motion.img
-        src="profile.png"
+        src="/profile.png"
         alt="Profile"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
         className="w-35 h-35 sm:w-48 sm:h-53 mx-auto object-cover mb-8 
         border-4 border-purple-500 rounded-tl-[40px] rounded-br-[40px]
-        shadow-[0_0_30px_#a855f7]"/>
+        shadow-[0_0_30px_#a855f7]"
+      />
 
       {/* NAME */}
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-2xl sm:text-4xl font-bold text-purple-400 mb-3">
+        className="text-2xl sm:text-4xl font-bold text-purple-400 mb-3"
+      >
         {t.contactPage.name}
       </motion.h1>
 
@@ -33,7 +34,8 @@ const Contact = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="text-gray-300 mb-8 sm:text-lg">
+        className="text-gray-300 mb-8 sm:text-lg"
+      >
         {t.contactPage.role}
       </motion.p>
 
@@ -58,8 +60,9 @@ const Contact = () => {
         <motion.a
           whileTap={{ scale: 0.95 }}
           whileHover={{ scale: 1.05 }}
-          href="https://t.me/xondamir_mi"
+          href="https://t.me/xondamir_087"
           target="_blank"
+          rel="noopener noreferrer"
           className="p-3 rounded-xl bg-[#111] border border-purple-500
           hover:shadow-[0_0_20px_#22d3ee] transition"
         >
@@ -71,9 +74,10 @@ const Contact = () => {
           whileHover={{ scale: 1.05 }}
           href="https://github.com/xondmair011"
           target="_blank"
+          rel="noopener noreferrer"
           className="p-3 rounded-xl bg-[#111] border border-purple-500
-          hover:shadow-[0_0_20px_#f22b8e] transition">
-            
+          hover:shadow-[0_0_20px_#f22b8e] transition"
+        >
           💻 {t.contactPage.github}
         </motion.a>
 
@@ -82,7 +86,8 @@ const Contact = () => {
           whileHover={{ scale: 1.05 }}
           href="mailto:xondamirmadaliyev79@gmail.com"
           className="p-3 rounded-xl bg-[#111] border border-purple-500
-          hover:shadow-[0_0_20px_#f59e0b] transition">
+          hover:shadow-[0_0_20px_#f59e0b] transition"
+        >
           📧 {t.contactPage.email}
         </motion.a>
 
@@ -91,7 +96,8 @@ const Contact = () => {
           whileHover={{ scale: 1.05 }}
           href="tel:+998935607563"
           className="p-3 rounded-xl bg-[#111] border border-purple-500
-          hover:shadow-[0_0_20px_#10b981] transition">
+          hover:shadow-[0_0_20px_#10b981] transition"
+        >
           📞 {t.contactPage.phone}
         </motion.a>
       </div>
@@ -102,9 +108,11 @@ const Contact = () => {
         whileHover={{ scale: 1.1 }}
         onClick={() => window.location.href = "/"}
         className="px-6 py-3 mt-12 rounded-xl cursor-pointer bg-red-500/20 border border-red-500
-        hover:bg-red-500 hover:text-white transition">
+        hover:bg-red-500 hover:text-white transition"
+      >
         {t.contactPage.exit}
       </motion.button>
+
     </div>
   );
 };

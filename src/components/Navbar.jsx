@@ -361,43 +361,57 @@ const Navbar = ({ active, setActive }) => {
       </div>
 
       {/* 📱 MOBILE BOTTOM NAV */}
-      <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
-        <div className="flex items-center rounded-full p-1.5 bg-base-100/50 backdrop-blur-xl backdrop-saturate-150 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
-          {items.map((item) => {
-            const isActive = active === item.id;
-            return (
-              <motion.button
-                key={item.id}
-                onClick={() => setActive(item.id)}
-                whileTap={{ scale: 0.9 }}
-                className="relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-2 rounded-full"
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-white/10"
-                  />
-                )}
-                <span
-                  className={`relative z-10 transition-colors ${
-                    isActive ? "text-indigo-300" : "text-gray-200"
-                  }`}
-                >
-                  {item.icon}
-                </span>
-                <span
-                  className={`relative z-10 max-w-full truncate text-[10px] font-semibold leading-tight transition-colors ${
-                    isActive ? "text-indigo-300" : "text-gray-200"
-                  }`}
-                >
-                  {item.label}
-                </span>
-              </motion.button>
-            );
-          })}
-        </div>
-      </div>
+     <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
+  <div className="relative flex items-center rounded-full p-1.5 bg-base-100/50 backdrop-blur-xl opacity-97 backdrop-saturate-150 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+
+    {items.map((item) => {
+      const isActive = active === item.id;
+
+      return (
+        <motion.button
+          key={item.id}
+          onClick={() => setActive(item.id)}
+          whileTap={{ scale: 0.92 }}
+          className="relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-2 rounded-full"
+        >
+          {isActive && (
+            <motion.span
+              layoutId="nav-active-pill"
+              transition={{
+                type: "spring",
+                stiffness: 350,
+                damping: 28,
+                mass: 0.8,
+              }}
+              className="absolute inset-0 rounded-full bg-indigo-500/20 border border-indigo-400/20"
+            />
+          )}
+
+          <motion.span
+            animate={{
+              scale: isActive ? 1.12 : 1,
+              y: isActive ? -1 : 0,
+            }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            className={`relative z-10 transition-colors duration-300 ${
+              isActive ? "text-indigo-300" : "text-gray-200"
+            }`}
+          >
+            {item.icon}
+          </motion.span>
+
+          <span
+            className={`relative z-10 max-w-full truncate text-[10px] font-semibold leading-tight transition-colors duration-300 ${
+              isActive ? "text-indigo-300" : "text-gray-200"
+            }`}
+          >
+            {item.label}
+          </span>
+        </motion.button>
+      );
+    })}
+  </div>
+</div>
     </>
   );
 };
