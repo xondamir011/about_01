@@ -67,9 +67,8 @@ function Dropdown({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className={`absolute top-full mt-2 z-[60] ${
-              align === "left" ? "left-0" : "right-0"
-            } ${width} max-h-72 overflow-y-auto rounded-2xl p-1.5
+            className={`absolute top-full mt-2 z-[60] ${align === "left" ? "left-0" : "right-0"
+              } ${width} max-h-72 overflow-y-auto rounded-2xl p-1.5
               bg-base-100/80 backdrop-blur-xl border border-white/10 shadow-xl`}
           >
             {children({ close: () => setOpen(false) })}
@@ -89,13 +88,13 @@ const accounts = [
 const SILENT = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
 
 const errorText = (code) =>
-  ({
-    "auth/account-exists-with-different-credential":
-      "This email is already used with another sign-in method.",
-    "auth/popup-blocked": "Popup was blocked. Allow popups and try again.",
-    "auth/unauthorized-domain":
-      "This domain is not authorized in Firebase settings.",
-  }[code] || "Sign-in failed. Please try again.");
+({
+  "auth/account-exists-with-different-credential":
+    "This email is already used with another sign-in method.",
+  "auth/popup-blocked": "Popup was blocked. Allow popups and try again.",
+  "auth/unauthorized-domain":
+    "This domain is not authorized in Firebase settings.",
+}[code] || "Sign-in failed. Please try again.");
 
 function AccountMenu({ showLabel = true }) {
   const [user, setUser] = useState(auth?.currentUser ?? null);
@@ -251,9 +250,8 @@ const LanguageMenu = ({ compact = false, align = "right" }) => {
               changeLang(l.code);
               close();
             }}
-            className={`w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-white/10 ${
-              l.code === lang ? "bg-white/10" : ""
-            }`}
+            className={`w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-white/10 ${l.code === lang ? "bg-white/10" : ""
+              }`}
           >
             <img src={l.flag} alt="" className="w-5 h-4 rounded-sm object-cover" />
             <span className="flex-1">{l.label}</span>
@@ -284,9 +282,8 @@ const ThemeMenu = ({ theme, setTheme, align = "left" }) => (
             setTheme(name);
             close();
           }}
-          className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-left capitalize transition hover:bg-white/10 ${
-            name === theme ? "bg-white/10" : ""
-          }`}
+          className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-left capitalize transition hover:bg-white/10 ${name === theme ? "bg-white/10" : ""
+            }`}
         >
           {name}
           {name === theme && <Check size={14} className="opacity-70" />}
@@ -338,9 +335,8 @@ const Navbar = ({ active, setActive }) => {
               onClick={() => setActive(item.id)}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className={`flex items-center gap-2 cursor-pointer transition ${
-                active === item.id ? "text-purple-400" : "text-gray-400 hover:text-cyan-400"
-              }`}
+              className={`flex items-center gap-2 cursor-pointer transition ${active === item.id ? "text-purple-400" : "text-gray-400 hover:text-cyan-400"
+                }`}
             >
               {item.icon} {item.label}
             </motion.button>
@@ -360,58 +356,74 @@ const Navbar = ({ active, setActive }) => {
         <AccountMenu showLabel={false} />
       </div>
 
-      {/* 📱 MOBILE BOTTOM NAV */}
-     <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
-  <div className="relative flex items-center rounded-full p-1.5 bg-base-100/50 backdrop-blur-xl opacity-97 backdrop-saturate-150 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+      {/* MOBILE BOTTOM NAV */}
+      <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
+        <div className="relative flex items-center rounded-full p-1.5
+          bg-base-100/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+          onTouchStart={(e) => {
+            e.currentTarget.dataset.startX = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            const startX = Number(e.currentTarget.dataset.startX);
+            const endX = e.changedTouches[0].clientX;
+            const diff = endX - startX;
 
-    {items.map((item) => {
-      const isActive = active === item.id;
+            if (Math.abs(diff) < 35) return;
 
-      return (
-        <motion.button
-          key={item.id}
-          onClick={() => setActive(item.id)}
-          whileTap={{ scale: 0.92 }}
-          className="relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-2 rounded-full"
+            const currentIndex = items.findIndex(
+              (item) => item.id === active
+            );
+
+            if (diff < 0 && currentIndex < items.length - 1) {
+              setActive(items[currentIndex + 1].id);
+            }
+
+            if (diff > 0 && currentIndex > 0) {
+              setActive(items[currentIndex - 1].id);
+            }
+          }}
         >
-          {isActive && (
-            <motion.span
-              layoutId="nav-active-pill"
-              transition={{
-                type: "spring",
-                stiffness: 350,
-                damping: 28,
-                mass: 0.8,
-              }}
-              className="absolute inset-0 rounded-full bg-indigo-500/20 border border-indigo-400/20"
-            />
-          )}
+          {items.map((item) => {
+            const isActive = active === item.id;
 
-          <motion.span
-            animate={{
-              scale: isActive ? 1.12 : 1,
-              y: isActive ? -1 : 0,
-            }}
-            transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className={`relative z-10 transition-colors duration-300 ${
-              isActive ? "text-indigo-300" : "text-gray-200"
-            }`}
-          >
-            {item.icon}
-          </motion.span>
+            return (
+              <motion.button
+                key={item.id}
+                onClick={() => setActive(item.id)}
+                whileTap={{ scale: 0.9 }}
+                className="relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-2 rounded-full"
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 28,
+                    }}
+                    className="absolute inset-0 rounded-full bg-indigo-500/20"
+                  />
+                )}
 
-          <span
-            className={`relative z-10 max-w-full truncate text-[10px] font-semibold leading-tight transition-colors duration-300 ${
-              isActive ? "text-indigo-300" : "text-gray-200"
-            }`}
-          >
-            {item.label}
-          </span>
-        </motion.button>
-      );
-    })}
-  </div>
-</div>
+                <span
+                  className={`relative z-10 transition-colors duration-200 ${isActive ? "text-indigo-300" : "text-gray-200"
+                    }`}
+                >
+                  {item.icon}
+                </span>
+
+                <span
+                  className={`relative z-10 max-w-full truncate text-[10px]
+            font-semibold leading-tight ${isActive ? "text-indigo-300" : "text-gray-200"
+                    }`}
+                >
+                  {item.label}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 };
