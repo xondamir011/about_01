@@ -358,7 +358,7 @@ const Navbar = ({ active, setActive }) => {
 
       {/* MOBILE BOTTOM NAV */}
       <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
-        <motion.div className="flex items-center rounded-full p-1.5 bg-base-100/60 backdrop-blur-xl border border-white/10
+        <motion.div className="flex items-center opacity-97 rounded-full p-1.5 bg-base-100/60 backdrop-blur-xl border border-white/10
            shadow-[0_8px_32px_rgba(0,0,0,0.35)] touch-pan-y"
           onPanStart={() => { }}
           onPanEnd={(info) => {
