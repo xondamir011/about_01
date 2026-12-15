@@ -358,31 +358,25 @@ const Navbar = ({ active, setActive }) => {
 
       {/* MOBILE BOTTOM NAV */}
       <div className="md:hidden fixed bottom-3 inset-x-3 z-50 pb-[env(safe-area-inset-bottom)]">
-        <div className="relative flex items-center rounded-full p-1.5
-          bg-base-100/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
-          onTouchStart={(e) => {
-            e.currentTarget.dataset.startX = e.touches[0].clientX;
-          }}
-          onTouchEnd={(e) => {
-            const startX = Number(e.currentTarget.dataset.startX);
-            const endX = e.changedTouches[0].clientX;
-            const diff = endX - startX;
+        <motion.div className="flex items-center rounded-full p-1.5 bg-base-100/60 backdrop-blur-xl border border-white/10
+           shadow-[0_8px_32px_rgba(0,0,0,0.35)] touch-pan-y"
+          onPanStart={() => { }}
+          onPanEnd={(info) => {
+            const diff = info.offset.x;
 
-            if (Math.abs(diff) < 35) return;
-
+            if (Math.abs(diff) < 40) return;
             const currentIndex = items.findIndex(
               (item) => item.id === active
             );
 
-            if (diff < 0 && currentIndex < items.length - 1) {
+            if (diff > 0 && currentIndex < items.length - 1) {
               setActive(items[currentIndex + 1].id);
             }
 
-            if (diff > 0 && currentIndex > 0) {
+            if (diff < 0 && currentIndex > 0) {
               setActive(items[currentIndex - 1].id);
             }
-          }}
-        >
+          }}>
           {items.map((item) => {
             const isActive = active === item.id;
 
@@ -396,33 +390,28 @@ const Navbar = ({ active, setActive }) => {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
+                    className="absolute inset-0 rounded-full bg-indigo-500/20"
                     transition={{
                       type: "spring",
                       stiffness: 350,
                       damping: 28,
                     }}
-                    className="absolute inset-0 rounded-full bg-indigo-500/20"
                   />
                 )}
 
-                <span
-                  className={`relative z-10 transition-colors duration-200 ${isActive ? "text-indigo-300" : "text-gray-200"
-                    }`}
-                >
+                <span className={`relative z-10 ${isActive ? "text-indigo-300" : "text-gray-200"
+                  }`}>
                   {item.icon}
                 </span>
 
-                <span
-                  className={`relative z-10 max-w-full truncate text-[10px]
-            font-semibold leading-tight ${isActive ? "text-indigo-300" : "text-gray-200"
-                    }`}
-                >
+                <span className={`relative z-10 truncate text-[10px] font-semibold ${isActive ? "text-indigo-300" : "text-gray-200"
+                  }`}>
                   {item.label}
                 </span>
               </motion.button>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </>
   );

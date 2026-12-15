@@ -1,7 +1,6 @@
 import { useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
-
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -40,7 +39,6 @@ const App = () => {
     const diffX = touch.clientX - touchStart.current.x;
     const diffY = touch.clientY - touchStart.current.y;
 
-    // Vertikal scrollga xalaqit bermaydi
     if (
       Math.abs(diffX) < 65 ||
       Math.abs(diffX) < Math.abs(diffY) * 1.3
